@@ -11,6 +11,13 @@ mode = "dark"
 hyprland_active_border = "#A9B4C2"
 hyprland_inactive_border = "#30353D"
 
+# App icons (Omarchy 4.6 draws its own app icons from these roles). Without
+# them a grey accent falls back to blue and handles to violet; keep the
+# graphite-silver range instead.
+icon_main = "#A9B4C2"
+icon_main_end = "#D7DCE2"
+icon_mark = "#7E8794"
+
 accent = "#A9B4C2"
 selection = "#2A3038"
 muted = "#929AA5"

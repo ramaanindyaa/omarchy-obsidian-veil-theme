@@ -35,6 +35,8 @@ Wallpaper asli disimpan di luar repo, di `~/Pictures/obsidian-veil/` (bisa digan
 
 Omarchy 4.6 menghapus tema ikon Yaru dan memakai ikon Adwaita untuk semua tema, sedangkan Files (file manager Omarchy) menggambar ikonnya sendiri. Karena itu Obsidian Veil tidak lagi menyertakan `icons.theme`. Ikon folder graphite yang dulu dibangun [extras](https://github.com/ramaanindyaa/obsidian-veil-extras) dari Yaru-blue sudah dipensiunkan; `enable-extras.sh --hook` menghapusnya dan kembali ke Adwaita.
 
+Omarchy 4.6 juga menggambar ikon aplikasinya sendiri (launcher, dock) dengan warna tema. Karena accent tema ini abu-abu, Omarchy akan memakai warna biru dan ungu dari palet, jadi `colors.toml` menetapkan `icon_main = #A9B4C2`, `icon_main_end = #D7DCE2`, dan `icon_mark = #7E8794` supaya ikon tetap graphite dan silver.
+
 ## Memakai
 
 - Pilih tema: menu Omarchy → Theme → **Obsidian Veil**, atau `omarchy theme set obsidian-veil`.

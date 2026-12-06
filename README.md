@@ -55,6 +55,8 @@ Font packages: `sudo pacman -S --needed ttf-jetbrains-mono ttf-ibm-plex`. The VS
 
 Omarchy 4.6 removed the Yaru icon theme and gives every theme the Adwaita icons, and Files (Omarchy's file manager) draws its own. Obsidian Veil therefore no longer ships `icons.theme`. The graphite folder icons that the [extras](https://github.com/ramaanindyaa/obsidian-veil-extras) used to build from Yaru-blue are retired; `enable-extras.sh --hook` removes them and switches back to Adwaita.
 
+Omarchy 4.6 also draws its own app icons (launcher, dock) in the theme's colours. With a grey accent it would fall back to the palette's blue and violet, so `colors.toml` sets `icon_main = #A9B4C2`, `icon_main_end = #D7DCE2` and `icon_mark = #7E8794` to keep them graphite and silver.
+
 ### Boot splash and login screen
 
 ![Obsidian Veil unlock screen (Omarchy 4.5 Plymouth)](preview-unlock.png)

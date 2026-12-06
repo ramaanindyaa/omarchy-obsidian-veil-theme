@@ -2,7 +2,7 @@
 
 [English](README.md)
 
-Tema Omarchy pribadi (`obsidian-veil`): desktop hitam matte berlapis dengan aksen graphite–silver untuk coding di VS Code, foot, Claude Code, dan Codex. Paletnya bernama "Stealth Black". Dibuat dan diuji untuk **Omarchy 4.5.0-2** (Hyprland Lua + Omarchy shell). Spesifikasinya ada di `CLAUDE.md`.
+Tema Omarchy pribadi (`obsidian-veil`): desktop hitam matte berlapis dengan aksen graphite–silver untuk coding di VS Code, foot, Claude Code, dan Codex. Paletnya bernama "Stealth Black". Dibuat di Omarchy 4.5.0-2 dan diuji di **Omarchy 4.6.0-1** (Hyprland Lua + Omarchy shell). Spesifikasinya ada di `CLAUDE.md`.
 
 ## Pasang
 
@@ -24,16 +24,16 @@ shell.*.toml             override section bar/popup/notifikasi/tooltip/launcher/
 vscode-theme.json        tema VS Code (dirender dari template Omarchy)
 backgrounds/             Black Ribbons (default) & Black Dune — Unsplash License
 preview.png              screenshot asli untuk theme switcher (Neovim, btop, terminal, Nautilus)
-unlock.png               logo layar unlock Plymouth (LUKS/boot)
-preview-unlock.png       render nyata `omarchy plymouth preview`
+unlock.png               logo unlock Plymouth (hanya Omarchy 4.5 ke bawah)
+preview-unlock.png       render nyata `omarchy plymouth preview` (Omarchy 4.5)
 docs/                    device-audit, design, typography, wallpaper-sources, validation
 ```
 
 Wallpaper asli disimpan di luar repo, di `~/Pictures/obsidian-veil/` (bisa diganti lewat variabel `SB_ORIGINALS_DIR`). Folder itu dan tiga turunan Resend tidak di-commit; lihat `docs/wallpaper-sources.md`.
 
-## Ikon folder
+## Ikon
 
-`icons.theme` berisi `Yaru-sage` sebagai fallback netral, yang selalu ada di Omarchy. [Extras](https://github.com/ramaanindyaa/obsidian-veil-extras) opsional (`enable-extras.sh --hook`) membangun tema ikon lokal **ObsidianVeil-Graphite** di `~/.local/share/icons/` (`scripts/build-icons.sh`). Tema ini dibuat dengan mewarnai ulang 263 ikon aksen Yaru-blue milik sistem (folder, places) ke rentang graphite `#2A3038` → `#C9D0D9`; ikon lain diwarisi dari Yaru. Hook memilih ikon ini hanya selama Obsidian Veil aktif. Saat pindah tema, ikon tema itu yang dipakai. Turunan dari Yaru (CC BY-SA 4.0) dibuat lokal dan tidak di-commit.
+Omarchy 4.6 menghapus tema ikon Yaru dan memakai ikon Adwaita untuk semua tema, sedangkan Files (file manager Omarchy) menggambar ikonnya sendiri. Karena itu Obsidian Veil tidak lagi menyertakan `icons.theme`. Ikon folder graphite yang dulu dibangun [extras](https://github.com/ramaanindyaa/obsidian-veil-extras) dari Yaru-blue sudah dipensiunkan; `enable-extras.sh --hook` menghapusnya dan kembali ke Adwaita.
 
 ## Memakai
 
@@ -53,14 +53,11 @@ Wallpaper asli disimpan di luar repo, di `~/Pictures/obsidian-veil/` (bisa digan
 
 Paket font: `sudo pacman -S --needed ttf-jetbrains-mono ttf-ibm-plex`. Font VS Code dan foot dipasang oleh [extras](https://github.com/ramaanindyaa/obsidian-veil-extras) opsional (`typography.sh`), yang menolak berjalan bila font belum terpasang. Detail lengkap ada di `docs/typography.md`.
 
-### Layar unlock (Plymouth)
+### Boot splash dan layar login
 
-`unlock.png` berisi wordmark Omarchy (dari tema bawaan matte-black, lisensi MIT) dengan gradasi silver `#EEF1F5` → `#7E8794`, tanpa glow. Latarnya `#101216` dan teks/kotak password `#D7DCE2`, diambil dari `colors.toml`. Layar ini **tidak diterapkan otomatis** karena butuh sudo dan mengubah tampilan boot/dekripsi:
+Di Omarchy 4.6, boot splash (termasuk prompt buka disk terenkripsi) dan layar login adalah buatan Omarchy sendiri dan otomatis mengambil warna dari `colors.toml` setiap kali tema diterapkan: latar `#101216`, teks `#D7DCE2`, aksen `#A9B4C2`, error `#D08484`. Tidak ada yang perlu diterapkan manual.
 
-```bash
-omarchy plymouth set by theme obsidian-veil   # terapkan (minta password sudo)
-omarchy plymouth reset                        # kembali ke default Omarchy
-```
+`unlock.png` (wordmark Omarchy dari tema bawaan matte-black, lisensi MIT, dengan gradasi silver `#EEF1F5` → `#7E8794`) hanya dipakai Plymouth di **Omarchy 4.5 dan sebelumnya**, lewat `omarchy plymouth set by theme obsidian-veil` (butuh sudo) dan `omarchy plymouth reset`. Perintah itu sudah tidak ada di Omarchy 4.6.
 
 Lock screen sesi adalah komponen lain (Omarchy shell). Warnanya sudah mengikuti tema lewat section `[lock]`.
 
@@ -71,6 +68,6 @@ Lock screen sesi adalah komponen lain (Omarchy shell). Warnanya sudah mengikuti 
 
 ## Keterbatasan
 
-- Bergantung pada internal Omarchy 4.5: override `shell.<section>.toml`, `OMARCHY_MENU_FONT`, template `hyprland.lua`, dan path state. [Extras](https://github.com/ramaanindyaa/obsidian-veil-extras) menyediakan `validate.sh --installed` dan `check-compat.sh` untuk memeriksanya setelah upgrade Omarchy.
+- Bergantung pada internal Omarchy 4.6: override `shell.<section>.toml`, `OMARCHY_MENU_FONT`, template `hyprland.lua`, dan path state. [Extras](https://github.com/ramaanindyaa/obsidian-veil-extras) menyediakan `validate.sh --installed` dan `check-compat.sh` untuk memeriksanya setelah upgrade Omarchy.
 - ANSI slot 0 = background (aturan Omarchy).
 - `preview.png` adalah screenshot asli 1920×1080 (layar perangkat ini, tanpa upscaling), sementara tema bawaan memakai 2560×1440. Terminal di pratinjau memakai 8 pt agar btop muat di panel seperempat layar; ukuran harian foot tetap 11 pt.

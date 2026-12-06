@@ -1,5 +1,5 @@
 # Obsidian Veil — palette "Stealth Black, Graphite & Silver"
-# Omarchy 4.5 canonical palette. Every key below is read by
+# Omarchy 4.6 canonical palette. Every key below is read by
 # omarchy-theme-color; ANSI color0..15 are derived from these names
 # (color0 = background, color7 = foreground, color8 = muted,
 # color15 = bright_foreground), so no colorN keys are set here.

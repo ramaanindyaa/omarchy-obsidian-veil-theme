@@ -197,7 +197,7 @@ Simpan attribution dan status izin distribusi dalam `docs/wallpaper-sources.md`.
 
 Keputusan pengguna (5 November 2026). Target: modern, tenang, tegas; keterbacaan coding diutamakan; tidak memakai Thin/ExtraLight untuk teks utama. Tipografi tidak mengubah warna, wallpaper, keybinding, atau layout.
 
-| Area | Font (family fontconfig) | Ukuran awal | Mekanisme Omarchy 4.5 |
+| Area | Font (family fontconfig) | Ukuran awal | Mekanisme Omarchy 4.5/4.6 |
 | --- | --- | --- | --- |
 | VS Code editor | `JetBrains Mono` Regular (fallback ikon `JetBrainsMono Nerd Font`, lalu `monospace`) | 14 px, line height 22 px, weight 400, ligatures **off** | `~/.config/Code/User/settings.json` (patch key minimal) |
 | VS Code terminal terintegrasi | `JetBrainsMono Nerd Font` | 14 px | idem |
@@ -209,7 +209,7 @@ Keputusan pengguna (5 November 2026). Target: modern, tenang, tegas; keterbacaan
 Catatan dan batasan:
 
 - **Nerd Font Mono tidak dipakai.** Pengguna awalnya memilih `JetBrainsMono Nerd Font Mono`, tetapi Omarchy hanya memasang `ttf-jetbrains-mono-nerd-basic` (tanpa varian Mono). Paket resmi lengkap `ttf-jetbrains-mono-nerd` bentrok dengan paket dasar Omarchy itu dan akan menghapusnya, jadi pengguna memilih varian yang sudah terpasang. Glyph-nya sama dan kolom terminal tetap sejajar karena foot memakai sel tetap; ikon hanya tidak diperkecil ke satu sel.
-- Omarchy shell 4.5 tidak punya pengaturan font per komponen untuk bar dan notifikasi. Keduanya mengikuti alias `monospace` sistem; isi notifikasi di-hardcode `Liberation Sans`. Mengubah alias `monospace` menjadi font sans akan merusak terminal dan ikon, sedangkan meng-clone plugin bar/notifikasi termasuk perubahan besar. Karena itu bar dan notifikasi tidak diubah, begitu juga jam: JetBrains Mono Medium tidak dipakai karena plugin jam tidak punya opsi font, dan varian NF-basic tidak punya Medium.
+- Omarchy shell 4.5 dan 4.6 tidak punya pengaturan font per komponen untuk bar dan notifikasi. Keduanya mengikuti alias `monospace` sistem; isi notifikasi di-hardcode `Liberation Sans`. Mengubah alias `monospace` menjadi font sans akan merusak terminal dan ikon, sedangkan meng-clone plugin bar/notifikasi termasuk perubahan besar. Karena itu bar dan notifikasi tidak diubah, begitu juga jam: JetBrains Mono Medium tidak dipakai karena plugin jam tidak punya opsi font, dan varian NF-basic tidak punya Medium.
 - Jangan menjalankan `omarchy font set` tanpa sadar: perintah itu menulis ulang baris `font=` foot (ukurannya dipertahankan) dan alias `monospace`.
 - Paket terpasang: `ttf-jetbrains-mono` 2.304-2 dan `ttf-ibm-plex` 6.4.0-2 (repo `extra`). Alias `monospace` tetap mengarah ke JetBrainsMono Nerd Font.
 - Implementasi: `scripts/typography.sh` (dengan `--dry-run` dan `--rollback`). Detail dan hasil pemeriksaan ada di `docs/typography.md`.
@@ -231,7 +231,7 @@ omarchy-obsidian-veil-theme/      # root repo = direktori tema Omarchy
   vscode-theme.json
   backgrounds/                    # hanya aset yang layak dibundel (Unsplash)
   preview.png                     # screenshot asli untuk theme switcher (bukan mockup)
-  unlock.png                      # logo Plymouth
+  unlock.png                      # logo Plymouth (Omarchy 4.5; 4.6 memakai splash Omarchy dari colors.toml)
   preview-unlock.png              # render nyata omarchy plymouth preview
   extras/
     hyprland-extras.lua           # dekorasi Lua (Omarchy membuang *.lua dari tema git)

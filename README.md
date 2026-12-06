@@ -1,6 +1,6 @@
 # Obsidian Veil — Graphite & Silver
 
-A layered matte-black theme for [Omarchy](https://omarchy.org) with quiet graphite and silver accents, made for long coding sessions in VS Code, the terminal, Claude Code and Codex. The palette is called "Stealth Black". Built and tested on **Omarchy 4.5** (Hyprland Lua + Omarchy shell).
+A layered matte-black theme for [Omarchy](https://omarchy.org) with quiet graphite and silver accents, made for long coding sessions in VS Code, the terminal, Claude Code and Codex. The palette is called "Stealth Black". Built on Omarchy 4.5 and tested on **Omarchy 4.6** (Hyprland Lua + Omarchy shell).
 
 [Bahasa Indonesia](README.id.md)
 
@@ -51,20 +51,17 @@ Omarchy strips `*.lua` files from themes installed with git, and a theme cannot 
 
 Font packages: `sudo pacman -S --needed ttf-jetbrains-mono ttf-ibm-plex`. The VS Code and foot font settings are applied by the optional [extras](https://github.com/ramaanindyaa/obsidian-veil-extras) (`typography.sh`), which refuses to run if they are missing. Details: [`docs/typography.md`](docs/typography.md).
 
-### Folder icons
+### Icons
 
-`icons.theme` sets `Yaru-sage` as a neutral fallback that always exists on Omarchy. The optional [extras](https://github.com/ramaanindyaa/obsidian-veil-extras) (`enable-extras.sh --hook`) build a local icon theme, **ObsidianVeil-Graphite**, in `~/.local/share/icons/` (`scripts/build-icons.sh`) by recolouring the system's 263 Yaru-blue accent icons (folders, places) to a graphite range `#2A3038` → `#C9D0D9`; everything else is inherited from Yaru. The hook selects it only while Obsidian Veil is active. The Yaru derivative (CC BY-SA 4.0) is built locally and not committed.
+Omarchy 4.6 removed the Yaru icon theme and gives every theme the Adwaita icons, and Files (Omarchy's file manager) draws its own. Obsidian Veil therefore no longer ships `icons.theme`. The graphite folder icons that the [extras](https://github.com/ramaanindyaa/obsidian-veil-extras) used to build from Yaru-blue are retired; `enable-extras.sh --hook` removes them and switches back to Adwaita.
 
-### Unlock screen (Plymouth)
+### Boot splash and login screen
 
-![Obsidian Veil Plymouth unlock screen](preview-unlock.png)
+![Obsidian Veil unlock screen (Omarchy 4.5 Plymouth)](preview-unlock.png)
 
-`unlock.png` is the Omarchy wordmark (from the built-in matte-black theme, MIT) with a silver gradient `#EEF1F5` → `#7E8794` and no glow, on `#101216`. It is **not applied automatically**, because it needs sudo and changes the boot/decryption screen:
+In Omarchy 4.6 the boot splash (including the disk-unlock prompt) and the login screen are Omarchy's own and take their colours from `colors.toml` whenever the theme is applied: background `#101216`, text `#D7DCE2`, accent `#A9B4C2`, errors `#D08484`. There is nothing to apply by hand.
 
-```bash
-omarchy plymouth set by theme obsidian-veil   # apply (asks for your sudo password)
-omarchy plymouth reset                        # back to the Omarchy default
-```
+`unlock.png` (the Omarchy wordmark from the built-in matte-black theme, MIT, with a silver gradient `#EEF1F5` → `#7E8794`) is only used by Plymouth on **Omarchy 4.5 and earlier**, via `omarchy plymouth set by theme obsidian-veil` (sudo) and `omarchy plymouth reset`. Omarchy 4.6 no longer has that command.
 
 The session lock screen is a separate component (Omarchy shell) and already follows the theme through the `[lock]` section.
 
@@ -76,8 +73,8 @@ shell.*.toml             bar/popup/notification/tooltip/launcher/menu overrides
 vscode-theme.json        VS Code theme (rendered from Omarchy's template)
 backgrounds/             Black Ribbons (default) and Black Dune, Unsplash License
 preview.png              real screenshot for the theme switcher
-unlock.png               Plymouth unlock logo (LUKS/boot)
-preview-unlock.png       real render from `omarchy plymouth preview`
+unlock.png               Plymouth unlock logo (Omarchy 4.5 and earlier only)
+preview-unlock.png       real render from `omarchy plymouth preview` (Omarchy 4.5)
 docs/                    design, typography, wallpaper sources, validation, images
 ```
 
@@ -88,7 +85,7 @@ docs/                    design, typography, wallpaper sources, validation, imag
 
 ## Limitations
 
-- Depends on Omarchy 4.5 internals: `shell.<section>.toml` overrides, `OMARCHY_MENU_FONT`, the `hyprland.lua` template and state paths. The [extras](https://github.com/ramaanindyaa/obsidian-veil-extras) include `validate.sh --installed` and `check-compat.sh` to check them after upgrading Omarchy.
+- Depends on Omarchy 4.6 internals: `shell.<section>.toml` overrides, `OMARCHY_MENU_FONT`, the `hyprland.lua` template and state paths. The [extras](https://github.com/ramaanindyaa/obsidian-veil-extras) include `validate.sh --installed` and `check-compat.sh` to check them after upgrading Omarchy.
 - ANSI slot 0 is the background colour (an Omarchy rule), so explicit "black" text has low contrast.
 - `preview.png` is a real 1920×1080 screenshot (no upscaling), while the built-in themes use 2560×1440. The terminals in the preview use 8 pt so btop fits a quarter of the screen; the everyday foot size is 11 pt.
 - The design spec in `CLAUDE.md` and some documents under `docs/` are written in Indonesian.

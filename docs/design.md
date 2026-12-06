@@ -17,7 +17,7 @@
 
 Warna semantik (red/orange/yellow/green/cyan/blue/magenta + varian bright) mengikuti tabel `CLAUDE.md` tanpa perubahan.
 
-## Pemetaan ke Omarchy 4.5
+## Pemetaan ke Omarchy 4.5/4.6
 
 - `colors.toml` hanya berisi key kanonik yang dibaca `omarchy-theme-color`. Neutral ramp memakai kandidat spesifikasi apa adanya.
 - **ANSI**: Omarchy memaksa `color0 = background` dan menurunkan slot lain dari nama kanonik. Mengikuti aturan spesifikasi ("ikuti format kanonik, jangan isi dua skema"), slot 0 menjadi `#101216`, **bukan** `#20242B` seperti tabel ANSI. Slot 1–15 identik dengan tabel. Konsekuensi: teks "hitam" eksplisit tidak terlihat di atas latar — memang tidak boleh diandalkan untuk teks penting.
@@ -51,4 +51,4 @@ Ditetapkan di bagian **Tipografi** `CLAUDE.md`, diimplementasikan oleh `scripts/
 
 ## Yang sengaja tidak diubah
 
-Brightness/profil warna monitor, alias `monospace` sistem, layout tiling, binding, gaps, idle/lock/suspend, susunan bar dan modulnya, ikon GTK (default Omarchy `Yaru-blue` karena tema tidak mengirim `icons.theme`), ekstensi browser.
+Brightness/profil warna monitor, alias `monospace` sistem, layout tiling, binding, gaps, idle/lock/suspend, susunan bar dan modulnya, ikon GTK (Adwaita untuk semua tema sejak Omarchy 4.6; di 4.5 default `Yaru-blue`), ekstensi browser.

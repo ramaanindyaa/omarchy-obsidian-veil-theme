@@ -162,3 +162,19 @@ Snapshot diambil dari nilai live: `hyprctl getoption`, `hyprctl getprop`, `shell
 | Repo lama dihapus dan dibuat ulang sebagai public | Lulus | Commit lama `6523438` → 404 di GitHub; backup riwayat lama di `~/.local/state/obsidian-veil/backups/git-pre-public-*.bundle` |
 | Tema terpasang disinkronkan ke riwayat baru | Lulus | Clone di-reset ke `origin/main`; 6–8 dibangun lokal ke folder wallpaper per-tema; `validate.sh --installed` 0 gagal; `hyprctl configerrors` kosong |
 | PR galeri tema omarchy.org | Terbuka | https://github.com/omacom/omarchy-site/pull/749 — `obsidian-veil.webp` 1200×675, 92 KB dari `preview.png` |
+
+## Validasi ulang di Omarchy 4.6.0-1 — 6 Desember 2026
+
+Update Omarchy 4.5.0-3 → 4.6.0-1 (kernel 7.3.6, Hyprland 0.57.2) mengganti Plymouth/SDDM dengan boot splash Omarchy dan greetd, menghapus tema ikon Yaru (semua tema memakai Adwaita), dan mengganti Nautilus dengan Files (`folio`).
+
+| Pemeriksaan | Hasil | Catatan |
+| --- | --- | --- |
+| `omarchy agent look theme` | LULUS | `problems: none`; semua key `colors.toml` ada, termasuk `brown = "#725E4D"` (3,06:1 terhadap background) |
+| Black Dune tajam | LULUS | 3240×2160 JPEG dari asli Unsplash 6000×4000 (sebelumnya 1400×933) |
+| `vscode-theme.json` dirender ulang dari template 4.6 | LULUS | Hasil identik byte demi byte; hash template diperbarui di extras |
+| Boot splash & layar login | LULUS | `/var/lib/omarchy/login/colors`: background `#101216`, foreground `#d7dce2`, accent `#a9b4c2`, error `#d08484` |
+| Ikon | LULUS | `icons.theme` dihapus; ikon ObsidianVeil-Graphite lama dihapus; GTK memakai `Adwaita` |
+| Files (folio) solid | LULUS | Opacity 1.0 lewat `extras/hyprland-extras.lua` |
+| `check-compat.sh` (extras) | LULUS | 24 lulus, 0 gagal |
+| `validate.sh --installed` (extras) | LULUS | 86 lulus, 0 gagal (cek "clone bersih" diperbaiki: tidak lagi mencari `extras/theme-set-hook.sh` yang sudah pindah repo) |
+| `hyprctl configerrors` | LULUS | Kosong |

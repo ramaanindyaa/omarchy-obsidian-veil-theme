@@ -16,7 +16,7 @@ Status: **LULUS** = diperiksa dan sesuai · **GAGAL** · **BELUM DIUJI** (dengan
 | `vscode-theme.json` JSON valid, tanpa placeholder | LULUS | 786 nilai warna; key penting dicek (editor/sidebar/status/selection/gutter/error/warning/terminal/komentar) |
 | `hyprland.lua` | LULUS | `luac -p` + `hyprctl configerrors` kosong setelah apply |
 | `bash -n` semua skrip | LULUS | ShellCheck tidak terpasang → BELUM DIUJI (tidak dipasang otomatis) |
-| Wallpaper dapat didekode | LULUS | 4× 3840×2160 JPEG, 1× 1400×933 PNG |
+| Wallpaper dapat didekode | LULUS | 4× 3840×2160 JPEG, 1× 3840×2560 JPEG |
 | Salinan terpasang = proyek | LULUS | `diff -rq` |
 | Diff fungsional | LULUS | Satu-satunya perubahan di luar tema/state Omarchy: `settings.json` VS Code baris `workbench.colorTheme` (`Tokyo Night` → `Omarchy`), oleh mekanisme Omarchy |
 

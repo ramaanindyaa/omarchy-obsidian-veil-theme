@@ -8,7 +8,7 @@ Semua file asli disediakan pengguna dan disimpan di luar repo di `~/Pictures/obs
 | `2-pilulae.jpg` | `bg2.jpg` 7680×4320 | Pilulae — Raphael Fagundes untuk Resend | https://cdn.resend.com/wallpapers/7-a.jpg (koleksi https://resend.com/wallpapers) | Tidak ada lisensi eksplisit yang diperiksa → anggap hanya pemakaian pribadi; jangan redistribusi. |
 | `3-discus.jpg` | `bg3.jpg` 7680×4320 | Discus — Raphael Fagundes untuk Resend | https://cdn.resend.com/wallpapers/2-a.jpg | Sama seperti di atas. |
 | `4-cubus.jpg` | `bg4.jpg` 7680×4320 | Cubus — Raphael Fagundes untuk Resend | https://cdn.resend.com/wallpapers/6-a.jpg | Sama seperti di atas. |
-| `5-black-dune.png` | `bg5.avif` 1400×933 | Black Dune (Unsplash; nama fotografer lihat halaman sumber) | https://unsplash.com/photos/a-black-and-white-photo-of-a-sand-dune-kz63JaDm9V4 | Unsplash License (lihat baris 1). |
+| `5-black-dune.jpg` | `bg5.avif` 1400×933; versi 6000×4000 diunduh ke `~/Pictures/obsidian-veil/source/black-dune-6000.jpg` | Black Dune (Unsplash; nama fotografer lihat halaman sumber) | https://unsplash.com/photos/a-black-and-white-photo-of-a-sand-dune-kz63JaDm9V4 | Unsplash License (lihat baris 1). |
 | `6-black-arc.jpg` | `bg6.jpg` 3840×2160 | Lengkung hitam matte (disediakan pengguna, 5 Nov 2026) | Tidak diketahui | Sumber/lisensi belum diketahui → hanya pemakaian pribadi; tidak ada di repo, hanya lokal di `~/.config/omarchy/backgrounds/obsidian-veil/`. |
 | `7-silver-wave.jpg` | `bg7.jpg` 5120×2880 | Gelombang hitam dengan garis silver (disediakan pengguna, 5 Nov 2026) | Tidak diketahui (metadata: Adobe Photoshop, 25 Jun 2026) | Sama seperti `6-black-arc.jpg`. |
 | `8-graphite-curve.jpg` | `bg8.png` 5120×3200 | Lengkung graphite mengilap (disediakan pengguna, 5 Nov 2026) | Tidak diketahui | Sama seperti `6-black-arc.jpg`. |
@@ -37,5 +37,5 @@ Identifikasi file pengguna dilakukan secara visual terhadap daftar kandidat di `
 ## Pengolahan
 
 - 7680×4320 → 3840×2160 (rasio 16:9 sama dengan panel, tanpa crop), JPEG q92, metadata dibuang. Tidak ada perubahan hue/kecerahan, tidak ada logo.
-- AVIF dikonversi ke PNG lossless karena Omarchy 4.5 tidak membaca AVIF. Black Dune tetap 1400×933 (rasio 3:2): Omarchy menampilkannya *cover* sehingga di panel 1920×1080 sisi atas/bawah terpotong dan gambar diperbesar ±1,37× — tidak menambah detail. Ganti dengan sumber beresolusi lebih tinggi bila tersedia.
+- AVIF dikonversi ke PNG lossless karena Omarchy 4.5 tidak membaca AVIF. Black Dune semula 1400×933 (terlalu kecil, buram di layar 1920×1080). Sejak 6 Des 2026 diganti versi asli Unsplash 6000×4000 (diverifikasi sama dengan `bg5.avif`: RMSE 1,1% setelah diperkecil), diperkecil ke 3840×2560 (rasio 3:2, tanpa crop), JPEG q92, metadata dibuang. Omarchy menampilkannya *cover*, jadi di panel 16:9 sisi atas/bawah sedikit terpotong.
 - Wallpaper 6–8 (ditambahkan 5 Nov 2026): `bg6.jpg` sudah 3840×2160 → disalin apa adanya. `bg7.jpg` 5120×2880 → 3840×2160 (16:9, tanpa crop). `bg8.png` 5120×3200 (16:10) → JPEG 3456×2160 q92 tanpa crop; di panel 16:9 Omarchy menampilkannya *cover* sehingga sedikit terpotong atas/bawah. Tidak ada perubahan hue/kecerahan.

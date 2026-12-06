@@ -90,6 +90,5 @@ docs/                    design, typography, wallpaper sources, validation, imag
 
 - Depends on Omarchy 4.5 internals: `shell.<section>.toml` overrides, `OMARCHY_MENU_FONT`, the `hyprland.lua` template and state paths. The [extras](https://github.com/ramaanindyaa/obsidian-veil-extras) include `validate.sh --installed` and `check-compat.sh` to check them after upgrading Omarchy.
 - ANSI slot 0 is the background colour (an Omarchy rule), so explicit "black" text has low contrast.
-- Black Dune is only 1400×933, so it is upscaled when shown as *cover*.
 - `preview.png` is a real 1920×1080 screenshot (no upscaling), while the built-in themes use 2560×1440. The terminals in the preview use 8 pt so btop fits a quarter of the screen; the everyday foot size is 11 pt.
 - The design spec in `CLAUDE.md` and some documents under `docs/` are written in Indonesian.

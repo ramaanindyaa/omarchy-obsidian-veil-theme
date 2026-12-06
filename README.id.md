@@ -73,5 +73,4 @@ Lock screen sesi adalah komponen lain (Omarchy shell). Warnanya sudah mengikuti 
 
 - Bergantung pada internal Omarchy 4.5: override `shell.<section>.toml`, `OMARCHY_MENU_FONT`, template `hyprland.lua`, dan path state. [Extras](https://github.com/ramaanindyaa/obsidian-veil-extras) menyediakan `validate.sh --installed` dan `check-compat.sh` untuk memeriksanya setelah upgrade Omarchy.
 - ANSI slot 0 = background (aturan Omarchy).
-- Black Dune hanya 1400×933, jadi diperbesar saat ditampilkan *cover*.
 - `preview.png` adalah screenshot asli 1920×1080 (layar perangkat ini, tanpa upscaling), sementara tema bawaan memakai 2560×1440. Terminal di pratinjau memakai 8 pt agar btop muat di panel seperempat layar; ukuran harian foot tetap 11 pt.

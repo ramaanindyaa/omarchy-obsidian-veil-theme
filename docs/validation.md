@@ -178,3 +178,18 @@ Update Omarchy 4.5.0-3 → 4.6.0-1 (kernel 7.3.6, Hyprland 0.57.2) mengganti Ply
 | `check-compat.sh` (extras) | LULUS | 24 lulus, 0 gagal |
 | `validate.sh --installed` (extras) | LULUS | 86 lulus, 0 gagal (cek "clone bersih" diperbaiki: tidak lagi mencari `extras/theme-set-hook.sh` yang sudah pindah repo) |
 | `hyprctl configerrors` | LULUS | Kosong |
+
+## Validasi ulang di Omarchy 4.6.2-1 — 24 Desember 2026
+
+Update Omarchy 4.6.0-1 → 4.6.1-1 (10 Des) → 4.6.2-1 (24 Des). Migrasi di antaranya hanya untuk hardware tertentu dan sistem; tidak ada yang menyentuh tema, `colors.toml`, atau template shell. Tema tidak perlu diubah.
+
+| Pemeriksaan | Hasil | Catatan |
+| --- | --- | --- |
+| `omarchy agent look theme` | LULUS | `problems: none`; 2 wallpaper |
+| Key `colors.toml` vs tema bawaan | LULUS | Key yang dipakai tema bawaan tapi tidak di sini (`splash_accent`, `splash_foreground`, `active_border_color`, `active_tab_background`) opsional; `splash_*` jatuh ke `accent`/`foreground` |
+| Key ikon `icon_main`, `icon_main_end`, `icon_mark` | LULUS | Masih dibaca template ikon di `/usr/share/omarchy/icons/` |
+| Override `shell.<section>.toml` | LULUS | Masih digabung ke `shell.toml`; tidak ada key template baru yang hilang di bar, popups, tooltip, notifications, launcher, menu |
+| `vscode-theme.json` | LULUS | Identik dengan hasil render template 4.6.2 |
+| `check-compat.sh` (extras) | LULUS | Semua titik integrasi dan sesi aktif lulus |
+| `validate.sh --installed` (extras) | LULUS | 86 lulus, 0 gagal, setelah allowlist key diperbarui untuk `icon_*` dan `splash_*` (extras `a50f56c`) |
+| `hyprctl configerrors` | LULUS | Kosong |
